@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered interview practice with real-time face tracking and speech analysis">
+    <title>Interview Analyzer — Smart Interview Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <div class="toast-container"></div>
+
+    <div class="page-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="/dashboard.html" class="navbar-brand">
+                    <div class="logo-icon">🎯</div>
+                    <span>Smart Analyzer</span>
+                </a>
+                <div class="navbar-links">
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="/history.html" class="nav-link">History</a>
+                    <span class="nav-link" id="user-name" style="color: var(--primary-light);">User</span>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+                    <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                <h2 class="text-center mb-2" style="animation: fadeSlideUp 0.4s ease;">🎤 Interview Analyzer</h2>
+
+                <!-- Step Indicators (4 steps now) -->
+                <div class="step-indicator">
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                </div>
+
+                <!-- ═══ Step 1: Permissions ═══ -->
+                <div id="step-1" class="step-content active">
+                    <div class="setup-container">
+                        <div class="glass-card text-center">
+                            <h3 class="mb-2">📷 Camera & Microphone Access</h3>
+                            <p class="text-secondary mb-3">
+                                We need access to your camera and microphone to analyze your interview performance in real-time.
+                            </p>
+
+                            <div class="permission-cards">
+                                <div class="permission-card">
+                                    <div class="icon">📷</div>
+                                    <h4>Camera</h4>
+                                    <p class="text-secondary" style="font-size: 0.85rem;">For eye contact & body language tracking</p>
+                                    <div class="status pending" id="camera-status">Pending</div>
+                                </div>
+                                <div class="permission-card">
+                                    <div class="icon">🎙️</div>
+                                    <h4>Microphone</h4>
+                                    <p class="text-secondary" style="font-size: 0.85rem;">For speech recording & analysis</p>
+                                    <div class="status pending" id="mic-status">Pending</div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-lg" onclick="requestPermissions()">
+                                Grant Access
+                            </button>
+                            <br>
+                            <button class="btn btn-secondary mt-2" id="perm-next-btn" onclick="goToStep2()" disabled>
+                                Continue →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Step 2: Job Details ═══ -->
+                <div id="step-2" class="step-content">
+                    <div class="setup-container">
+                        <div class="glass-card">
+                            <h3 class="mb-2">📋 Job Details</h3>
+                            <p class="text-secondary mb-3">Tell us about the role you're preparing for.</p>
+
+                            <div class="form-group">
+                                <label class="form-label" for="job-role">Job Role *</label>
+                                <input class="form-input" type="text" id="job-role" 
+                                       placeholder="e.g., Software Engineer, Product Manager">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="job-description">Job Description (optional)</label>
+                                <textarea class="form-input" id="job-description" 
+                                          placeholder="Paste the job description or key responsibilities..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="experience-level">Experience Level *</label>
+                                <select class="form-input" id="experience-level">
+                                    <option value="">Select your experience level</option>
+                                    <option value="Fresher (0-1 years)">Fresher (0-1 years)</option>
+                                    <option value="Junior (1-3 years)">Junior (1-3 years)</option>
+                                    <option value="Mid-level (3-5 years)">Mid-level (3-5 years)</option>
+                                    <option value="Senior (5-10 years)">Senior (5-10 years)</option>
+                                    <option value="Lead/Principal (10+ years)">Lead/Principal (10+ years)</option>
+                                </select>
+                            </div>
+
+                            <div class="flex justify-between mt-3">
+                                <button class="btn btn-secondary" onclick="showStep(1)">← Back</button>
+                                <button class="btn btn-primary btn-lg" onclick="goToStep3()">
+                                    Continue →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Step 3: Language Selection ═══ -->
+                <div id="step-3" class="step-content">
+                    <div class="setup-container">
+                        <div class="glass-card text-center">
+                            <h3 class="mb-2">🌐 Select English Variant</h3>
+                            <p class="text-secondary mb-3">
+                                Choose which English accent and style you'd like the AI to use.<br>
+                                <strong style="color: var(--warning);">All communication will be in English only.</strong>
+                            </p>
+
+                            <div class="language-grid" id="language-cards">
+                                <!-- Populated by interview.js -->
+                            </div>
+
+                            <div class="flex justify-between mt-3">
+                                <button class="btn btn-secondary" onclick="showStep(2)">← Back</button>
+                                <button class="btn btn-primary btn-lg" id="lang-next-btn" onclick="startInterview()">
+                                    🚀 Start Interview
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Step 4: Live Interview Session ═══ -->
+                <div id="step-4" class="step-content">
+                    <div class="session-layout">
+                        <!-- Video Area -->
+                        <div class="video-area">
+                            <video id="session-video" autoplay muted playsinline></video>
+                            <canvas id="face-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+
+                            <div class="video-overlay">
+                                <div class="question-bar">
+                                    <div class="question-number" id="question-number">Question 1 of 6</div>
+                                    <div class="question-text" id="question-text">Loading question...</div>
+                                </div>
+
+                                <div class="controls-bar">
+                                    <div class="recording-indicator hidden" id="recording-indicator">
+                                        <div class="recording-dot"></div>
+                                        <span>Recording</span>
+                                    </div>
+                                    <button class="btn btn-primary" id="next-question-btn" onclick="nextQuestion()">
+                                        Next Question →
+                                    </button>
+                                    <button class="btn btn-ghost" onclick="skipToFinish()" title="End interview early">
+                                        End Interview
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Metrics Sidebar -->
+                        <div class="metrics-sidebar">
+                            <div class="metric-card" id="eye-contact-card">
+                                <h4>👁️ Eye Contact</h4>
+                                <div class="metric-value" id="metric-eye-contact">0%</div>
+                                <div class="metric-bar">
+                                    <div class="metric-bar-fill" id="metric-eye-bar" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <h4>😊 Expression</h4>
+                                <div class="metric-value" id="metric-expression">Neutral</div>
+                            </div>
+
+                            <div class="metric-card">
+                                <h4>🎤 Speech Status</h4>
+                                <div class="metric-value" id="metric-speech-status" style="font-size: 1rem;">
+                                    🔴 Waiting...
+                                </div>
+                            </div>
+
+                            <div class="metric-card">
+                                <h4>🔇 Silence</h4>
+                                <div class="metric-value" id="metric-silence" style="font-size: 1.2rem; color: var(--warning);">0%</div>
+                                <p style="font-size: 0.75rem; color: var(--text-tertiary); margin-top: 0.25rem;">Lower is better</p>
+                            </div>
+
+                            <div class="metric-card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                                <h4>💡 Tips</h4>
+                                <ul style="list-style: none; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+                                    <li>• Look at the camera</li>
+                                    <li>• Speak clearly & audibly</li>
+                                    <li>• Avoid filler words</li>
+                                    <li>• Use the STAR method</li>
+                                    <li>• No answer = 0 score</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MediaPipe (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+
+    <script src="js/utils.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/interview.js"></script>
+</body>
+</html>

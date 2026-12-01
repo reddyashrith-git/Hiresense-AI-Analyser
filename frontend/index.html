@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Powered Interview and Communication Analyzer - AI-driven mock interview practice with real-time feedback">
+    <title>Login — Smart Interview Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <div class="auth-page">
+        <div class="auth-container">
+            <!-- Logo & Header -->
+            <div class="auth-header">
+                <div class="logo">🎯</div>
+                <h1>Smart Interview Analyzer</h1>
+                <p>AI-powered interview &amp; communication practice platform</p>
+            </div>
+
+            <!-- Auth Card -->
+            <div class="glass-card">
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Log In</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <form id="login-form-el" autocomplete="on">
+                        <div class="form-group">
+                            <label class="form-label" for="login-email">Email Address</label>
+                            <input class="form-input" type="email" id="login-email" 
+                                   placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="login-password">Password</label>
+                            <input class="form-input" type="password" id="login-password" 
+                                   placeholder="Enter your password" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-full mt-2">Log In</button>
+                    </form>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form">
+                    <form id="signup-form-el" autocomplete="on">
+                        <div class="form-group">
+                            <label class="form-label" for="signup-username">Username</label>
+                            <input class="form-input" type="text" id="signup-username" 
+                                   placeholder="Choose a username" autocomplete="username" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signup-email">Email Address</label>
+                            <input class="form-input" type="email" id="signup-email" 
+                                   placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="signup-password">Password</label>
+                            <input class="form-input" type="password" id="signup-password" 
+                                   placeholder="Min 8 chars, uppercase, lowercase, number, symbol" 
+                                   autocomplete="new-password" required minlength="8">
+                            <div class="password-strength">
+                                <div class="password-strength-bar"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-full mt-2">Create Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-secondary mt-2" style="font-size: 0.8rem;">
+                Secure authentication · Your data stays private
+            </p>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

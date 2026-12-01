@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your performance scorecard with detailed AI feedback">
+    <title>Scorecard — Smart Interview Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <div class="toast-container"></div>
+
+    <div class="page-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="/dashboard.html" class="navbar-brand">
+                    <div class="logo-icon">🎯</div>
+                    <span>Smart Analyzer</span>
+                </a>
+                <div class="navbar-links">
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="/history.html" class="nav-link">History</a>
+                    <span class="nav-link" id="user-name" style="color: var(--primary-light);">User</span>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+                    <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Header -->
+                <div class="scorecard-header animate-in">
+                    <h1>📊 Your Performance Scorecard</h1>
+                    <p class="text-secondary">Here's a detailed breakdown of your session performance.</p>
+                </div>
+
+                <!-- Overall Score Ring -->
+                <div class="overall-score-ring animate-in">
+                    <canvas id="score-ring-canvas"></canvas>
+                    <div class="overall-score-text">
+                        <div class="score-number" id="overall-score-number">0</div>
+                        <div class="score-label">out of 100</div>
+                    </div>
+                </div>
+
+                <!-- Section Scores -->
+                <div class="scores-grid">
+                    <div class="score-item animate-in">
+                        <div class="score-item-header">
+                            <span class="score-item-label">💪 Confidence</span>
+                            <span class="score-item-value" id="score-confidence">0</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill confidence" id="bar-confidence" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-item animate-in">
+                        <div class="score-item-header">
+                            <span class="score-item-label">🗣️ Communication</span>
+                            <span class="score-item-value" id="score-communication">0</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill communication" id="bar-communication" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-item animate-in">
+                        <div class="score-item-header">
+                            <span class="score-item-label">🧍 Body Language</span>
+                            <span class="score-item-value" id="score-body-language">0</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill body-language" id="bar-body-language" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-item animate-in">
+                        <div class="score-item-header">
+                            <span class="score-item-label">👁️ Eye Contact</span>
+                            <span class="score-item-value" id="score-eye-contact">0</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-bar-fill eye-contact" id="bar-eye-contact" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Feedback -->
+                <div class="feedback-grid">
+                    <div class="feedback-section strengths animate-in">
+                        <h3>💪 Strengths</h3>
+                        <ul class="feedback-list" id="strengths-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+
+                    <div class="feedback-section weaknesses animate-in">
+                        <h3>⚡ Areas for Improvement</h3>
+                        <ul class="feedback-list" id="weaknesses-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+
+                    <div class="feedback-section tips animate-in">
+                        <h3>💡 Improvement Tips</h3>
+                        <ul class="feedback-list" id="tips-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Per-Question Analysis -->
+                <div class="detailed-feedback-section animate-in" style="animation-delay: 0.4s; margin-top: 2rem;">
+                    <h2>📝 Question-by-Question Analysis</h2>
+                    <div class="detailed-feedback-list" id="detailed-feedback-list">
+                        <!-- Items injected by JS -->
+                        <div class="text-secondary text-center py-4">Loading detailed feedback...</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-4 animate-in" style="animation-delay: 0.5s;">
+                    <button class="btn btn-primary btn-lg" onclick="downloadReport()">
+                        📄 Download PDF Report
+                    </button>
+                    <a href="/dashboard.html" class="btn btn-secondary btn-lg" style="margin-left: 1rem;">
+                        🏠 Back to Dashboard
+                    </a>
+                </div>
+
+                <div style="height: 3rem;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/scorecard.js"></script>
+</body>
+</html>

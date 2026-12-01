@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your past interview and communication session history with progress tracking">
+    <title>History — Smart Interview Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <div class="toast-container"></div>
+
+    <div class="page-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="/dashboard.html" class="navbar-brand">
+                    <div class="logo-icon">🎯</div>
+                    <span>Smart Analyzer</span>
+                </a>
+                <div class="navbar-links">
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="/history.html" class="nav-link active">History</a>
+                    <span class="nav-link" id="user-name" style="color: var(--primary-light);">User</span>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+                    <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                <div class="text-center mb-3 animate-in">
+                    <h1>📜 Session History</h1>
+                    <p class="text-secondary">Track your progress and review past performances.</p>
+                </div>
+
+                <!-- Progress Chart -->
+                <div id="chart-section" class="animate-in">
+                    <div class="chart-container">
+                        <h3 class="mb-2" style="font-size: 1rem; color: var(--text-secondary);">📈 Performance Over Time</h3>
+                        <canvas id="progress-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Session List -->
+                <h3 class="mb-2 animate-in" style="font-size: 1.1rem;">All Sessions</h3>
+                <div id="history-list" class="history-list">
+                    <!-- Populated by history.js -->
+                    <div class="empty-state">
+                        <div class="spinner"></div>
+                        <p class="mt-2 text-secondary">Loading sessions...</p>
+                    </div>
+                </div>
+
+                <div style="height: 3rem;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>

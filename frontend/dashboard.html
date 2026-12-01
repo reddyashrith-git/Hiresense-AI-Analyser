@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard - Choose between Interview Analyzer and Communication Analyzer">
+    <title>Dashboard — Smart Interview Analyzer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <div class="page-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="/dashboard.html" class="navbar-brand">
+                    <div class="logo-icon">🎯</div>
+                    <span>Smart Analyzer</span>
+                </a>
+                <div class="navbar-links">
+                    <a href="/dashboard.html" class="nav-link active">Dashboard</a>
+                    <a href="/history.html" class="nav-link">History</a>
+                    <span class="nav-link" id="user-name" style="color: var(--primary-light);">User</span>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+                    <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Hero Section -->
+                <div class="dashboard-hero animate-in">
+                    <h1>Welcome back, <span id="welcome-name" style="color: var(--primary-light);">User</span> 👋</h1>
+                    <p>Choose a tool below to start practicing and improving your skills.</p>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="feature-grid">
+                    <!-- Interview Analyzer Card -->
+                    <div class="feature-card animate-in" onclick="window.location.href='/interview.html'" id="interview-card">
+                        <div class="feature-icon interview-icon">🎤</div>
+                        <h3>Interview Analyzer</h3>
+                        <p>Practice mock interviews with AI-generated questions tailored to your role. Get real-time analysis of your eye contact, body language, and speech patterns.</p>
+                        <div class="card-arrow">Start Interview <span>→</span></div>
+                    </div>
+
+                    <!-- Communication Analyzer Card -->
+                    <div class="feature-card animate-in" onclick="window.location.href='/communication.html'" id="communication-card">
+                        <div class="feature-icon communication-icon">🗣️</div>
+                        <h3>Communication Analyzer</h3>
+                        <p>Assess your communication skills with targeted questions. Analyze fluency, pronunciation, confidence, and grammar quality in real-time.</p>
+                        <div class="card-arrow">Start Assessment <span>→</span></div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid animate-in" style="animation-delay: 0.3s;">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">Total Sessions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-avg">0</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-interviews">0</div>
+                        <div class="stat-label">Interviews</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-comm">0</div>
+                        <div class="stat-label">Communications</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        // Set welcome name
+        const user = getUser();
+        if (user) {
+            document.getElementById('welcome-name').textContent = user.username;
+        }
+    </script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
